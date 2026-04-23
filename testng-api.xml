@@ -1,0 +1,55 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="eShop API Suite" parallel="methods" thread-count="3">
+
+    <!-- Health & Connectivity Tests -->
+    <test name="Health Check API Tests">
+        <classes>
+            <class name="eshoptests.tests.api.HealthCheckApiTest"/>
+        </classes>
+    </test>
+
+    <!-- Authentication API Tests -->
+    <test name="Auth API Tests">
+        <classes>
+            <class name="eshoptests.tests.api.AuthApiTest"/>
+        </classes>
+    </test>
+
+    <!-- Catalog API Tests (Read Operations - AllowAnonymous) -->
+    <test name="Catalog API Read Tests">
+        <classes>
+            <class name="eshoptests.tests.api.CatalogApiTest">
+                <methods>
+                    <include name="testGetCatalogItemsWithPagination"/>
+                    <include name="testGetCatalogItemsWithFilters"/>
+                    <include name="testGetCatalogItemsSmallPageSize"/>
+                    <include name="testGetCatalogItemById"/>
+                    <include name="testGetCatalogItemByInvalidId"/>
+                    <include name="testGetCatalogBrands"/>
+                    <include name="testGetCatalogTypes"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Catalog API Tests (Write Operations - Admin Only) -->
+    <test name="Catalog API Write Tests">
+        <classes>
+            <class name="eshoptests.tests.api.CatalogApiTest">
+                <methods>
+                    <include name="testCreateCatalogItemAsAdmin"/>
+                    <include name="testCreateCatalogItemAsUserReturnsForbidden"/>
+                    <include name="testCreateCatalogItemWithoutAuth"/>
+                    <include name="testUpdateCatalogItemAsAdmin"/>
+                    <include name="testDeleteCatalogItemAsAdmin"/>
+                    <include name="testDeleteCatalogItemAsUserReturnsForbidden"/>
+                    <include name="testUpdateCatalogItemAsUserReturnsForbidden"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+
+
+
+</suite>
